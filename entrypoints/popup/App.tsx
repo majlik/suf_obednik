@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 
 function App() {
   const [cachedCount, setCachedCount] = useState<number | null>(null);
@@ -165,6 +166,7 @@ function App() {
       <div style={{ marginTop: '12px', textAlign: 'center', fontSize: '10px', color: '#94a3b8' }}>
         Verzia 1.0.0 • Vyrobené pre rodičov
       </div>
+      <Analytics />
     </div>
   );
 }
