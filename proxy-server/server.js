@@ -323,6 +323,9 @@ const FAVICON = '<link rel="icon" type="image/png" sizes="32x32" href="/icon/32.
   + '<link rel="apple-touch-icon" href="/icon/128.png">\n'
   + '<link rel="manifest" href="/manifest.webmanifest">\n'
   + '<meta name="theme-color" content="#2563eb">';
+// Vercel Web Analytics (served by the platform under /_vercel/insights on deploy).
+const ANALYTICS = '<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>\n'
+  + '<script defer src="/_vercel/insights/script.js"></script>';
 
 function injectIntoHtml(html) {
   // Rewrite all absolute references to the target server so every link/form
@@ -333,7 +336,7 @@ function injectIntoHtml(html) {
     html = html.replace(/<head([^>]*)>/i, `<head$1>\n${VIEWPORT}`);
   // Replace the original site's favicon with ours.
   html = html.replace(/<link[^>]+rel=["'](?:shortcut )?icon["'][^>]*>/gi, '');
-  html = html.replace(/<\/head>/i,  `${FAVICON}\n${STYLE}\n</head>`);
+  html = html.replace(/<\/head>/i,  `${FAVICON}\n${STYLE}\n${ANALYTICS}\n</head>`);
   html = html.replace(/<\/body>/i,  `${SCRIPT}\n</body>`);
   if (!html.includes('</body>')) html += SCRIPT;  // fallback
   return html;
